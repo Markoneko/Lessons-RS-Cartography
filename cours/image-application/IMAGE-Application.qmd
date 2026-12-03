@@ -398,10 +398,10 @@ Demande :
 :::
 
 :::: {.columns}
-::: {.column width="52%"}
+::: {.column width="40%"}
 ![Saumos, Gironde — 22 juillet 2026. Photo Reuters. Le plus grand feu de forêt français depuis 1949, dont on cherche à estimer la surface.](images/saumos/accroche.jpg)
 :::
-::: {.column width="48%"}
+::: {.column width="60%"}
 ::: {.jdr-depeche}
 dépêche · 23.07.2026 · 06:04
 
@@ -419,6 +419,7 @@ La population revient sur les constats de l'incendie et proteste : « On nous ca
 Cela dépend des données disponibles et donc des vecteurs en faisant l'acquisition : souvent des satellites. Vous allez pouvoir en choisir un, comprendre ce qu'il sait faire en fonction d'un paramètre important, leur orbite. À la fin, vous compilez vos réponses et fournissez un mini dossier.
 :::
 ::::
+
 
 ## La commande du préfet {.jdr}
 
