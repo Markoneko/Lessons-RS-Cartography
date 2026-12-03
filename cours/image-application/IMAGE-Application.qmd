@@ -389,29 +389,23 @@ Un **jeu de rôle** par groupes de trois, chacun sur son écran. Le **préfet** 
 Seul, chez vous ? Cochez « solo » : vous jouez les trois profils. Ce que vous faites reste dans votre navigateur.
 
 
-## Les dépêches {.jdr}
+## La dépêche {.jdr}
 
 ::: {.fiche n="4.2" etat="a-revoir"}
-Intention : La question de départ, telle que dans la séance prépa : la photo Reuters, la dépêche du 23 juillet, puis la question « presque en direct ». [V3 : on vouvoie, et la question finit sur le mini dossier.] [Retour du 3 décembre : la diapo devient « Les dépêches » ; une seconde, du 12 septembre, sous la première, pour que le préfet parle d'un moment où les données de septembre existent.]
+Intention : La question de départ, telle que dans la séance prépa : la photo Reuters, la dépêche du 23 juillet, puis la question « presque en direct ». [V3 : on vouvoie, et la question finit sur le mini dossier.]
 Expérience : aucune
 Demande :
 :::
 
 :::: {.columns}
-::: {.column width="40%"}
+::: {.column width="52%"}
 ![Saumos, Gironde — 22 juillet 2026. Photo Reuters. Le plus grand feu de forêt français depuis 1949, dont on cherche à estimer la surface.](images/saumos/accroche.jpg)
 :::
-::: {.column width="60%"}
+::: {.column width="48%"}
 ::: {.jdr-depeche}
 dépêche · 23.07.2026 · 06:04
 
 Un incendie déclaré hier à Saumos, en Gironde, a parcouru plusieurs milliers d'hectares de pin maritime durant la nuit. Les évacuations se poursuivent sur la façade océane.
-:::
-
-::: {.jdr-depeche}
-dépêche · 12.09.2026
-
-La population revient sur les constats de l'incendie et proteste : « On nous cache les conditions du départ et on nous ment sur les surfaces brûlées… Babylon burn ! »
 :::
 
 **Comment fait-on pour cartographier presque en direct un feu de forêt ?**

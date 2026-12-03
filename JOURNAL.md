@@ -967,3 +967,4 @@ Deux fichiers de référence, `plan.md` et `index.qmd`, et un écart entre les d
 - Diapo 14 : « Plus on descend dans la liste, plus la chaîne de traitement s'allonge… ».
 - Diapo 4.2 devient « Les dépêches » : seconde dépêche du 12 septembre sous celle du 23 juillet ; le préfet parle de début septembre.
 - À trancher avec Marc (cohérence des dates et du scénario) : voir le message de la séance.
+- Retour en arrière (20 h 10) : la diapo redevient « La dépêche » (une seule, 23 juillet), le jeu n'est pas modifié. Seule la reformulation de la diapo 14 est conservée. Les points de cohérence des dates (texte du préfet « début septembre » vs dépêche du 23 juillet, « presque en direct ») restent notés, non tranchés.
