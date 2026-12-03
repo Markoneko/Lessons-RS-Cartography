@@ -8,7 +8,7 @@
     { "id": "acquerir",  "nom": "Acquérir",   "etape": 3, "fond": "#8A5264", "texte": "#FFFFFF" },
     { "id": "preparer",  "nom": "Préparer",   "etape": 4, "fond": "#4F6BC4", "texte": "#FFFFFF" },
     { "id": "deriver",   "nom": "Dériver",    "etape": 5, "fond": "#9655A2", "texte": "#FFFFFF" },
-    { "id": "analyser",  "nom": "Analyser",   "etape": 6, "fond": "#541C5B", "texte": "#FFFFFF" },
+    { "id": "analyser",  "nom": "Analyser",   "etape": 6, "fond": "#B8437A", "texte": "#FFFFFF" },
     { "id": "valider",   "nom": "Valider",    "etape": 7, "fond": "#2E7D6B", "texte": "#FFFFFF" },
     { "id": "resultat",  "nom": "Résultat",   "etape": 8, "fond": "#F2AE6D", "texte": "#2B2B33" }
   ],

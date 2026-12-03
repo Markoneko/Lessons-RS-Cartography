@@ -4,7 +4,7 @@
  "prefet": {
   "nom": "Le préfet",
   "avatar": "prefet",
-  "commande": "Il me faut deux choses : la date et l'heure précises du départ du feu, et la surface brûlée, connue précisément quand il sera éteint. Je compte sur vous."
+  "commande": "Bonjour, j'ai besoin de vous pour préciser certains éléments sur l'enquête en cours sur ce feu, nous sommes début septembre et il me manque encore des éléments. Rose m'a assuré que vous pouviez m'aider en me donnant la date et l'heure précises du départ du feu, ainsi que la surface brûlée, connue précisément. Je compte sur vous."
  },
  "experts": [
   {
@@ -104,8 +104,8 @@
   }
  ],
  "chrono": {
-  "enquete": 30,
-  "rapport": 5
+  "enquete": 50,
+  "rapport": 10
  },
  "cadrage": {
   "presentation": "Bonjour à toutes et à tous. Moi, c'est Rose. Je ne vous apprendrai rien sur le fond : les experts sont là pour ça. Moi, je vous aide à cadrer votre travail, et j'essaie de vous poser les questions que le préfet se posera.",
@@ -120,7 +120,7 @@
    "Prenez une page et un crayon : notez vos réponses au fur et à mesure.",
    "Il peut y avoir plusieurs solutions à un problème. Il faut être en mesure de proposer des scénarios différents au préfet, tant que l'on est capable d'en estimer le niveau de qualité et le coût.",
    "C'est un travail d'équipe. N'hésitez pas à échanger : vous n'avez pas accès aux mêmes infos. Si ça bloque, c'est souvent que quelqu'un d'autre peut vous aider. N'hésitez pas à partager, juste pour le plaisir aussi.",
-   "Après les présentations, je lancerai un compte à rebours : 30 minutes. Vous pouvez appuyer dessus en avance pour commencer à remplir le rapport : vous aurez alors 5 minutes pour le faire."
+   "Après les présentations, je lancerai un compte à rebours : 50 minutes. Vous pouvez appuyer dessus en avance pour commencer à remplir le rapport : vous aurez alors 10 minutes pour le faire."
   ],
   "invite": "Votre réponse, en quelques mots"
  },

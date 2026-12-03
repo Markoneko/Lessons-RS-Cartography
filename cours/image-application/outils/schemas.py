@@ -120,7 +120,9 @@ def chaine():
         cx, cy = 10 + w / 2 + k * (w + 14), 70
         m.append(f'<polygon points="{hexagone(cx, cy, r)}" fill="{f["fond"]}"/>')
         m.append(f'<text x="{cx:.1f}" y="{cy + 5:.1f}" text-anchor="middle" {TITRE} font-size="17" fill="{f["texte"]}">{f["nom"]}</text>')
-        if k < len(FAMILLES) - 1:
+        if k == 0:      # le verbe est la commande : « : », pas une flèche
+            m.append(f'<text x="{cx + w / 2 + 7:.1f}" y="{cy + 11}" text-anchor="middle" {TITRE} font-size="34" fill="{BLEU}">:</text>')
+        elif k < len(FAMILLES) - 1:
             xa = cx + w / 2 + 1
             m.append(f'<path d="M{xa:.1f} {cy} l11 0 m-5 -5 l5 5 l-5 5" fill="none" stroke="{GRIS}" stroke-width="2"/>')
     m.append(f'<text x="{10 + w / 2 + 3 * (w + 14):.1f}" y="140" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">facultatif</text>')

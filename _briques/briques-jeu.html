@@ -194,7 +194,7 @@
     return c;
   }
 
-  // --- Le chrono : 30 minutes d'enquête, puis 5 de rapport ------------------------------------
+  // --- Le chrono : l'enquête, puis le rapport (durées dans les données)  ------------------------------------
   function chrono() {
     var c = S().chrono; if (!c.debut) return null;
     var now = Date.now();
@@ -229,11 +229,11 @@
   }
   function majChrono(b) {
     var c = chrono();
-    if (b.dataset.sur) { b.textContent = "Passer au rapport ? (5 min) ✓"; return; }
+    if (b.dataset.sur) { b.textContent = "Passer au rapport ? (" + D.chrono.rapport + " min) ✓"; return; }
     if (!c) { b.textContent = "⧗ " + D.chrono.enquete + ":00 · rapport"; b.title = "Le chrono démarre avec « C'est parti »"; return; }
     b.textContent = (c.phase === "rapport" ? "✎ rapport " : "⧗ ") + mmss(c.reste) + (c.phase === "enquete" ? " · rapport" : "");
-    b.classList.toggle("urgent", c.reste < 120000);
-    b.title = c.phase === "enquete" ? "Cliquer pour passer au rapport (5 minutes)" : "Temps du rapport";
+    b.classList.toggle("urgent", c.reste < 120000 && (c.phase === "enquete" || c.reste > 0));
+    b.title = c.phase === "enquete" ? "Cliquer pour passer au rapport (" + D.chrono.rapport + " minutes)" : "Temps conseillé pour le rapport : il ne coupe rien";
   }
   setInterval(function () {
     tous(".jdr-chrono").forEach(majChrono);
@@ -500,7 +500,10 @@
     var qui = el("div", "jdr-enq-qui-suis", h);
     var d = el("div", "jdr-jeu-outils", h);
     var conf = el("div", "", d);
-    boutonChrono(d); boutonSon(d);
+    boutonChrono(d);
+    // le rapport s'ouvre sans rien arrêter : on peut le commencer à plusieurs avant la fin du chrono
+    bouton("✎ Rapport", "jdr-chrono-rap", d, function () { aller("rapport"); }).title = "Ouvrir le rapport sans arrêter le chrono : à remplir avec les autres";
+    boutonSon(d);
     function maj() {
       qui.innerHTML = "";
       gauche(qui);

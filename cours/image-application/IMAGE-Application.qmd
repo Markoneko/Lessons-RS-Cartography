@@ -39,7 +39,7 @@ Ce cours est un **atelier**. Vous travaillez par **petits groupes**, sur un seul
 ## Carte du cours
 
 ::: {.fiche n="0.3" etat="a-revoir"}
-Intention : Les quatre parties et la légende S / A / V. Durées indicatives : vote 10 min ; voir 15 min ; faire 15 min ; atelier Saumos environ 70 min (cadrage, 30 min d'enquête, 5 min de rapport, débrief, verdict). [Fusion du 25 novembre : quatre parties au lieu de sept.]
+Intention : Les quatre parties et la légende S / A / V. Durées indicatives : vote 10 min ; voir 15 min ; faire 15 min ; atelier Saumos environ 95 min (cadrage, 50 min d'enquête, 10 min de rapport, débrief, verdict). [Fusion du 25 novembre : quatre parties au lieu de sept.]
 Expérience : liens vers chaque diapo
 Demande :
 :::
@@ -298,26 +298,24 @@ Un client ne demande jamais une image. Il demande une réponse.
 
 ::: {.fiche n="3.1" etat="a-revoir"}
 Intention : Les verbes de la commande, rangés par niveau d'inférence (contradiction validée par Marc) : mesurer, détecter, classer, suivre, estimer, modéliser. Cartographier n'est pas un verbe de plus, c'est la forme de presque tous les résultats.
-Expérience : remettre les six verbes en ordre, du plus direct au plus déduit ; réponse
+Expérience : relier six morceaux de phrase (le texte de Marc) aux six verbes ; réponse
 Demande :
 :::
 
 :::: {.columns}
-::: {.column width="45%"}
-Remettez les verbes en ordre, de la mesure la plus **directe** à la réponse la plus **déduite**.
-
-::: {.ordre}
-1. Mesurer
-2. Détecter
-3. Classer
-4. Suivre
-5. Estimer
-6. Modéliser
-:::
-
-[Il faut quantifier une information, pour transformer un signal en donnée signifiante individualisable : un phénomène. Ils sont alors différenciable les uns des autres, ce qui permet de les distinguer dans l'espace et/ou le temps. Leurs variations sont alors mesurables, voir simulables ]{.legende}
-:::
 ::: {.column width="55%"}
+Reliez chaque morceau de phrase au **verbe** qu'il explique.
+
+::: {.relier}
+- Il faut quantifier une information, -> Mesurer
+- pour transformer un signal en donnée signifiante et individualisable : un phénomène. -> Détecter
+- Ils sont alors différenciable les uns des autres, -> Classer
+- ce qui permet de les distinguer dans l'espace et/ou le temps. -> Suivre
+- Leurs variations sont alors mesurables, -> Estimer
+- voir simulables -> Modéliser
+:::
+:::
+::: {.column width="45%"}
 ::: {.question}
 Et « cartographier » ? Pourquoi n'est-il pas dans la liste ?
 :::
@@ -366,7 +364,7 @@ Demande :
 ## Atelier : le feu de Saumos {.intercalaire .jdr-titre}
 
 ::: {.fiche n="4.0" etat="a-revoir"}
-Intention : L'atelier, environ 70 minutes, sous forme de jeu de rôle : il clôt le cours. Le titre passe, lettre à lettre, en police 8 bits et revient. [Fusion du 25 novembre : l'atelier, construit à part dans IMAGE-AtelierSaumos.qmd, devient la partie 4 et remplace l'atelier des commandes ; les parties 5 et 6, la projective et la diapo 3.3 sont mises de côté, en commentaire en fin de fichier.]
+Intention : L'atelier, environ 95 minutes, sous forme de jeu de rôle : il clôt le cours. Le titre passe, lettre à lettre, en police 8 bits et revient. [Fusion du 25 novembre : l'atelier, construit à part dans IMAGE-AtelierSaumos.qmd, devient la partie 4 et remplace l'atelier des commandes ; les parties 5 et 6, la projective et la diapo 3.3 sont mises de côté, en commentaire en fin de fichier.]
 Expérience : aucune
 Demande :
 :::
@@ -376,17 +374,17 @@ Un incendie, un préfet, trois enquêtes : à vous de jouer.
 ## Comment jouer {.jdr}
 
 ::: {.fiche n="4.1" etat="a-revoir"}
-Intention : Le déroulé en une diapo : dépêche, commande, paris, équipe, cadrage de Rose, experts, 30 minutes d'enquête et de labo, 5 minutes de rapport, débrief, phrase de la classe, verdict. Le mode solo. [V3 : déroulé du script V3.] [Fusion du 25 novembre : la déclaration de transparence IA est celle de la diapo 0.2.]
+Intention : Le déroulé en une diapo : dépêche, commande, paris, équipe, cadrage de Rose, experts, 50 minutes d'enquête et de labo, 10 minutes de rapport, débrief, phrase de la classe, verdict. Le mode solo. [V3 : déroulé du script V3.] [Fusion du 25 novembre : la déclaration de transparence IA est celle de la diapo 0.2.] [Retour du 3 décembre : 50 minutes d'enquête, 10 minutes de rapport.]
 Expérience : aucune
 Demande :
 :::
 
 Un **jeu de rôle** par groupes de trois, chacun sur son écran. Le **préfet** passe une commande ; vous **pariez** ; vous choisissez votre **posture**.
 
-1. **Rose** cadre le travail, puis présente les **experts**. « C'est parti » : **30 minutes**.
+1. **Rose** cadre le travail, puis présente les **experts**. « C'est parti » : **50 minutes**.
 2. Chaque posture mène **son enquête** : on interroge les experts, ils ne donnent jamais la réponse, mais vous passent les **clefs** de votre **labo**.
 3. Vous n'avez pas accès aux mêmes infos : **parlez-vous**. Un indice de trop coûte un peu de la **confiance du préfet**.
-4. Le **rapport au propre** : 5 minutes pour un mini dossier. Puis le **débrief**, la **phrase de la classe**, le **verdict**.
+4. Le **rapport au propre** : 10 minutes pour un mini dossier, que l'on peut commencer avant la fin du chrono. Puis le **débrief**, la **phrase de la classe**, le **verdict**.
 
 Seul, chez vous ? Cochez « solo » : vous jouez les trois profils. Ce que vous faites reste dans votre navigateur.
 
@@ -419,7 +417,7 @@ Cela dépend des données disponibles et donc des vecteurs en faisant l'acquisit
 ## La commande du préfet {.jdr}
 
 ::: {.fiche n="4.3" etat="a-revoir"}
-Intention : Le préfet passe la commande : la date précise du départ, la surface brûlée connue précisément à la fin du feu. Sa tête parle quand on arrive sur la diapo, avec un petit son de lecture sans langue, comme dans les JRPG ; le bouton « son » le coupe. [V3 : le son.] [Retour du 22 novembre : le préfet demande la date et l'heure précises du départ ; à côté, une carte 8 bits de la région (Sentinel-2 du 21 juillet en gros pixels d'environ 1 km, outils/carte-saumos.py) avec Saumos, Bordeaux, Arcachon, Lacanau et le départ du feu, au lieu-dit de l'Esquirot, au sud du bourg (position approchée).]
+Intention : Le préfet passe la commande : la date précise du départ, la surface brûlée connue précisément à la fin du feu. Sa tête parle quand on arrive sur la diapo, avec un petit son de lecture sans langue, comme dans les JRPG ; le bouton « son » le coupe. [V3 : le son.] [Retour du 3 décembre : nouveau texte du préfet, début septembre, qui demande la date et l'heure précises du départ et la surface brûlée.] [Retour du 22 novembre : le préfet demande la date et l'heure précises du départ ; à côté, une carte 8 bits de la région (Sentinel-2 du 21 juillet en gros pixels d'environ 1 km, outils/carte-saumos.py) avec Saumos, Bordeaux, Arcachon, Lacanau et le départ du feu, au lieu-dit de l'Esquirot, au sud du bourg (position approchée).]
 Expérience : écouter la commande (brique jdr-commande)
 Demande :
 :::
@@ -542,7 +540,7 @@ Demande :
 ## Le rapport au propre {#rapport .jdr-plein data-state="plein"}
 
 ::: {.fiche n="4.14" etat="a-revoir"}
-Intention : Le rapporteur compile : pour chaque enquête, la réponse, la preuve, et ce que l'on ne peut pas dire ; puis les trois solutions au préfet, chacune datée. Cinq minutes (chrono), à la fin des 30 minutes ou plus tôt. Le préfet relit le dossier : chaque point juste lui redonne confiance, chaque manque reçoit une aide, jamais la réponse. Téléchargement, envoi à la feuille du cours. [V3 : plus de note sur 8.] [Retour du 22 novembre : « Les trois solutions au préfet : pour chacune, un capteur, une date ou un délai » ; seconde case : « Pour une précision relative mais régulièrement mesurée, car insensible aux nuages : » ; plus de preuve ni de « ce que nous ne pouvons pas dire » pour l'orbitographe.]
+Intention : Le rapporteur compile : pour chaque enquête, la réponse, la preuve, et ce que l'on ne peut pas dire ; puis les trois solutions au préfet, chacune datée. Dix minutes (chrono, qui ne coupe rien), à la fin des 50 minutes ou plus tôt ; le rapport peut être ouvert et commencé avant la fin de l'enquête, notamment par l'orbitographe avec l'aide des autres. Le préfet relit le dossier : chaque point juste lui redonne confiance, chaque manque reçoit une aide, jamais la réponse. Téléchargement, envoi à la feuille du cours. [V3 : plus de note sur 8.] [Retour du 22 novembre : « Les trois solutions au préfet : pour chacune, un capteur, une date ou un délai » ; seconde case : « Pour une précision relative mais régulièrement mesurée, car insensible aux nuages : » ; plus de preuve ni de « ce que nous ne pouvons pas dire » pour l'orbitographe.]
 Expérience : remplir, faire relire, envoyer (brique jdr-rapport)
 Demande :
 :::

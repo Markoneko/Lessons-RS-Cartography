@@ -955,3 +955,10 @@ Deux fichiers de référence, `plan.md` et `index.qmd`, et un écart entre les d
 - Diapo 9 : une seule échelle (10 m) sur un gros pixel, maison agrandie ; cran du 30 retiré sous la flèche ; commentaire radiométrique sur 3 lignes.
 - Diapo 11 : schémas refaits (bruit rouge ; orbite courbe avec barrette de 4 photosites ; cube de données avec coin découpé, station à parabole, flux ; légende « Px × emprise × bande × passage = Gbit/s »).
 - Restent : envoi vers la feuille Google avec message d'erreur visible, accès rapide du rapporteur, autres diapos à revoir.
+
+## 2026-12-03 (soir, 3e passe) — diapos 14, 15 et atelier
+- Diapo 14 : l'ordre des six verbes devient six liens (morceaux du texte de Marc, repris tel quel → verbes) ; brique `relier`.
+- Diapo 15 : « Verbe : » (deux-points à la place de la flèche, c'est la commande) ; Analyser éclairci (#B8437A) dans atelier.json.
+- Atelier : 50 min d'enquête, 10 min de rapport (durées lues dans saumos.json, textes de la brique et de Rose alignés) ; durée totale annoncée ~95 min (à valider).
+- Nouveau texte du préfet (début septembre) ; « en court » → « en cours » corrigé.
+- Bouton « ✎ Rapport » dans l'en-tête de chaque enquête et labo : ouvre le rapport sans arrêter le chrono (orbitographe + aide des autres ; rapporteur sans attendre). Le chrono du rapport ne coupe rien et ne clignote plus à 0.

@@ -165,6 +165,8 @@
 .reveal .jdr-enq-qui-suis strong { font: 400 11px/1.6 var(--pixel); color: var(--bleu-nuit); }
 .reveal .jdr-jeu-outils { display: flex; align-items: center; gap: 10px; }
 .reveal .jdr-chrono { font: 400 11px var(--pixel); padding: 7px 10px; background: var(--ecran); color: var(--blanc); border-color: var(--bleu-nuit); box-shadow: 3px 3px 0 var(--orange); }
+.reveal .jdr-chrono-rap { font: 400 11px var(--pixel); padding: 7px 10px; background: var(--blanc); color: var(--bleu-nuit); border-color: var(--bleu-nuit); }
+.reveal .jdr-chrono-rap:hover { background: #E8ECFA; }
 .reveal .jdr-chrono:hover:not(:disabled) { background: #24316F; }
 .reveal .jdr-chrono.urgent { background: #8E1B1B; animation: jdr-clignote 1s steps(2) infinite; }
 .reveal .jdr-chrono.sur { background: var(--orange); }
