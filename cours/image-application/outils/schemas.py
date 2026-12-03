@@ -165,23 +165,35 @@ def resolutions():
                 out.append(f'<rect x="{x + i * c:.1f}" y="{y + j * c:.1f}" width="{c + 0.3:.1f}" height="{c + 0.3:.1f}" fill="{col}"/>')
         return "".join(out)
     m.append(echantillon(18, 70, 110, 5))
-    m.append(echantillon(142, 70, 110, 22))
+    m.append(echantillon(142, 70, 110, 15))
+    # la scène fait 150 m de côté : gros pixels de 30 m, petits pixels de 10 m ; échelle de 50 m sous chaque schéma
+    for xs in (18, 142):
+        e = 110 * 50 / 150
+        m.append(f'<path d="M{xs} 214 v6 h{e:.1f} v-6" fill="none" stroke="{ENCRE}" stroke-width="1.5"/>')
+        m.append(f'<text x="{xs + e / 2:.1f}" y="234" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">50 m</text>')
     for xx, lib in [(73, "gros pixels"), (197, "petits pixels")]:
-        m.append(f'<text x="{xx}" y="204" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
-    m.append(f'<text x="135" y="245" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le plus petit détail visible</text>')
-    m.append(f'<text x="135" y="264" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">au sol</text>')
+        m.append(f'<text x="{xx}" y="200" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
+    m.append(f'<text x="135" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le plus petit détail visible</text>')
+    m.append(f'<text x="135" y="274" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">au sol</text>')
 
-    # 2. temporelle : les passages sur un mois
+    # 2. temporelle : les passages sur un mois, avec un axe en jours (en haut : tous les 5 jours ; en dessous : chaque jour)
     x0 = 293
-    for row, (pas, lib) in enumerate([(5, "tous les 5 jours"), (1, "chaque jour")]):
-        y = 100 + row * 75
+    for row, pas in enumerate([5, 1]):
+        y = 90 + row * 48
         m.append(f'<line x1="{x0 + 20}" y1="{y}" x2="{x0 + 250}" y2="{y}" stroke="{GRIS}" stroke-width="2"/>')
         for d in range(0, 31, pas):
             xx = x0 + 20 + d * 230 / 30
             m.append(f'<circle cx="{xx:.1f}" cy="{y}" r="{5 if pas > 1 else 3}" fill="{ORANGE}"/>')
-        m.append(f'<text x="{x0 + 135}" y="{y + 28}" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
-    m.append(f'<text x="{x0 + 135}" y="245" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le temps entre deux images</text>')
-    m.append(f'<text x="{x0 + 135}" y="264" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">du même lieu (sur un mois)</text>')
+    ya = 175
+    m.append(f'<line x1="{x0 + 20}" y1="{ya}" x2="{x0 + 246}" y2="{ya}" stroke="{ENCRE}" stroke-width="1.5"/>')
+    m.append(f'<polygon points="{x0 + 254},{ya} {x0 + 245},{ya - 4} {x0 + 245},{ya + 4}" fill="{ENCRE}"/>')
+    for d in range(0, 31, 5):
+        xx = x0 + 20 + d * 230 / 30
+        m.append(f'<line x1="{xx:.1f}" y1="{ya}" x2="{xx:.1f}" y2="{ya + 6}" stroke="{ENCRE}" stroke-width="1.5"/>')
+        m.append(f'<text x="{xx:.1f}" y="{ya + 22}" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">{d}</text>')
+    m.append(f'<text x="{x0 + 135}" y="{ya + 44}" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">jours</text>')
+    m.append(f'<text x="{x0 + 135}" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le temps entre deux images</text>')
+    m.append(f'<text x="{x0 + 135}" y="274" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">du même lieu (sur un mois)</text>')
 
     # 3. spectrale : une signature de végétation, vue par 3 larges bandes ou par 60 bandes étroites
     x0 = 586
@@ -198,28 +210,36 @@ def resolutions():
     def X(lam): return x0 + 20 + (lam - 0.4) / 2.1 * 230
     pts = " ".join(f"{X(0.4 + i * 0.01):.1f},{150 - refl(0.4 + i * 0.01) * 160:.1f}" for i in range(211))
     m.append(f'<polyline points="{pts}" fill="none" stroke="#2E7D6B" stroke-width="2.5"/>')
-    m.append(f'<line x1="{X(0.4)}" y1="152" x2="{X(2.5)}" y2="152" stroke="{GRIS}" stroke-width="1.5"/>')
+    ax = X(0.4)
+    m.append(f'<line x1="{ax:.1f}" y1="152" x2="{X(2.5) - 2:.1f}" y2="152" stroke="{ENCRE}" stroke-width="1.5"/>')
+    m.append(f'<polygon points="{X(2.5) + 7:.1f},152 {X(2.5) - 2:.1f},148 {X(2.5) - 2:.1f},156" fill="{ENCRE}"/>')
+    m.append(f'<text x="{X(2.5) + 4:.1f}" y="172" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="17" fill="{ENCRE}">λ</text>')
+    m.append(f'<line x1="{ax:.1f}" y1="152" x2="{ax:.1f}" y2="78" stroke="{ENCRE}" stroke-width="1.5"/>')
+    m.append(f'<polygon points="{ax:.1f},70 {ax - 4:.1f},79 {ax + 4:.1f},79" fill="{ENCRE}"/>')
+    m.append(f'<text x="{ax - 9:.1f}" y="84" text-anchor="end" {TEXTE} font-size="16" font-weight="bold" fill="{ENCRE}">R</text>')
     for a, b in [(0.45, 0.7), (0.75, 1.0), (1.55, 1.75)]:
         m.append(f'<rect x="{X(a):.1f}" y="168" width="{X(b) - X(a):.1f}" height="14" fill="{BLEU}" opacity="0.8"/>')
     for i in range(60):
         a = 0.42 + i * 0.035
         m.append(f'<rect x="{X(a):.1f}" y="194" width="{max(X(a + 0.02) - X(a), 1.5):.1f}" height="14" fill="{PRUNE}" opacity="0.8"/>')
-    m.append(f'<text x="{x0 + 135}" y="62" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">signature d\'une végétation</text>')
+    m.append(f'<text x="{x0 + 150}" y="62" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">signature d\'une végétation</text>')
     m.append(f'<text x="{x0 + 135}" y="226" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}"><tspan fill="{BLEU}">3 larges bandes</tspan>, puis <tspan fill="{PRUNE}">60 étroites</tspan></text>')
-    m.append(f'<text x="{x0 + 135}" y="250" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le nombre et la largeur</text>')
-    m.append(f'<text x="{x0 + 135}" y="269" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">des bandes</text>')
+    m.append(f'<text x="{x0 + 135}" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le nombre et la largeur</text>')
+    m.append(f'<text x="{x0 + 135}" y="274" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">des bandes</text>')
 
-    # 4. radiométrique : le même dégradé, en 4 niveaux puis en 256
+    # 4. radiométrique : le même dégradé, en 4 niveaux puis en 256 ; chaque niveau est un compte numérique (CN)
     x0 = 879
     for row, (n, lib) in enumerate([(4, "4 niveaux (2 bits)"), (256, "256 niveaux (8 bits)")]):
-        y = 80 + row * 80
+        y = 75 + row * 75
         for i in range(n):
             v = int(255 * (i / (n - 1)))
             w = 230 / n
             m.append(f'<rect x="{x0 + 20 + i * w:.2f}" y="{y}" width="{w + 0.4:.2f}" height="34" fill="#{v:02X}{v:02X}{v:02X}"/>')
-        m.append(f'<text x="{x0 + 135}" y="{y + 54}" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
-    m.append(f'<text x="{x0 + 135}" y="245" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">la finesse des nuances</text>')
-    m.append(f'<text x="{x0 + 135}" y="264" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">d\'intensité</text>')
+        m.append(f'<text x="{x0 + 20}" y="{y + 49}" text-anchor="start" {TEXTE} font-size="12" fill="{ENCRE}">CN 0</text>')
+        m.append(f'<text x="{x0 + 250}" y="{y + 49}" text-anchor="end" {TEXTE} font-size="12" fill="{ENCRE}">CN {n - 1}</text>')
+        m.append(f'<text x="{x0 + 135}" y="{y + 67}" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
+    m.append(f'<text x="{x0 + 135}" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">la finesse des nuances d\'intensité,</text>')
+    m.append(f'<text x="{x0 + 135}" y="274" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">enregistrée en compte numérique (CN)</text>')
     m.append("</svg>")
     (SORTIE / "resolutions.svg").write_text("".join(m), encoding="utf-8")
 

@@ -79,6 +79,10 @@ Premier cours du dépôt qui ne soit pas un cours de géomatique : deux heures d
 
 **À trancher avec Marc** — les points sont listés dans le compte rendu du 23 novembre : le budget temps (le déroulé vise 2 h 06), les étoiles de trois fiches, six références à vérifier avant diffusion, et l'epub de Steve Masson à dépouiller.
 
+## 2026-12-03 (soir) — Image & Application : diapos 6 et 9
+
+Demandes de Marc, en direct : diapo 6 (« Sortir du visible », 1.2) : la question sur l'inondation est supprimée (elle n'apportait rien et alourdissait la diapo). Diapo 9 (« Les quatre résolutions, en images », 2.2) : des unités sur chaque schéma (`outils/schemas.py`) : échelle de 50 m sous les deux grilles (scène de 150 m, donc pixels de 30 m puis de 10 m ; la grille fine passe de 22 à 15 pixels) ; axe en jours sous la temporelle (les libellés « tous les 5 jours » et « chaque jour » sont retirés) ; axes fléchés pour la spectrale, λ en abscisse et R en ordonnée (réflectance, à expliquer à l'oral) ; radiométrique : CN 0 à CN 3 puis CN 0 à CN 255, et « enregistrée en compte numérique (CN) ». Les deux autres tâches de la séance (envoi vers la feuille Google, rapporteur sans limite de temps) restent à faire.
+
 ## 2026-11-25 (soir) — Retour de la première séance : à faire (reprise le 26 novembre à 14 h)
 
 Les étudiants ont adoré. Timing bon. Tâches notées par Marc :

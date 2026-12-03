@@ -126,8 +126,8 @@ Demande :
 ## Sortir du visible {.socle}
 
 ::: {.fiche n="1.2" etat="a-revoir"}
-Intention : Le pont avec la photo-interprétation : l'œil ne voit qu'une étroite bande du spectre ; la télédétection exploite trois origines du signal (ce que la surface renvoie du soleil, ce qu'elle émet, ce qu'un instrument envoie et reçoit). Ce sont les hexagones « Signal » de l'atelier. [Retour V0 : le spectre de xkcd annoté par Marc (radar, optique, LiDAR) remplace le schéma, à gauche ; le texte de Marc, tel quel, et la question à droite.]
-Expérience : spectre annoté ; QCM
+Intention : Le pont avec la photo-interprétation : l'œil ne voit qu'une étroite bande du spectre ; la télédétection exploite trois origines du signal (ce que la surface renvoie du soleil, ce qu'elle émet, ce qu'un instrument envoie et reçoit). Ce sont les hexagones « Signal » de l'atelier. [Retour V0 : le spectre de xkcd annoté par Marc (radar, optique, LiDAR) remplace le schéma, à gauche ; le texte de Marc, tel quel, et la question à droite.] [Retour du 3 décembre : la question sur l'inondation est supprimée, elle n'apportait rien et alourdissait la diapo.]
+Expérience : spectre annoté
 Demande :
 :::
 
@@ -138,17 +138,6 @@ Demande :
 ::: {.column width="48%"}
 ::: {style="font-size: 21px; line-height: 1.35"}
 Chaque signal est sensible à des phénomènes différents : le visible, et le proche infrarouge sont dit les canaux de la vie car en lien direct avec la Source solaire. L'infrarouge thermique mesurent lui les canaux d'émission des corps autour de 300K, soit la température ambiante. La rugosité elle se mesure avant tout avec les ondes radio actives des capteurs Radar. Les élévations, du sol ou de la végétation se mesure elles avec le Lidar, un autre capteur actif. Choisir un signal, c'est choisir ce que l'on pourra voir.
-:::
-
-::: {.qcm .serre}
-Voir une inondation sous un ciel couvert : quel signal ?
-
-- [ ] Le visible
-    - Les nuages l'arrêtent.
-- [ ] L'infrarouge thermique
-    - Les nuages l'arrêtent aussi.
-- [x] Le radar
-    - Oui : l'instrument envoie sa propre onde, qui traverse les nuages.
 :::
 
 :::
@@ -199,7 +188,7 @@ Rangez chaque énoncé sous la résolution qu'il décrit.
 ## Les quatre résolutions, en images {.socle}
 
 ::: {.fiche n="2.2" etat="a-revoir"}
-Intention : [Retour du 19 novembre, nouvelle diapo demandée par Marc : un schéma pour chacune des quatre résolutions, et l'avertissement que la résolution spatiale ne se confond avec la résolution terrain qu'en première approximation.] Après le classement de la diapo 2.1, la correction en images : chaque résolution en deux réglages, grossier puis fin. Schéma fait pour le cours (outils/schemas.py) ; la signature de végétation n'est qu'une allure. Texte de l'avertissement écrit par Claude, à valider par Marc.
+Intention : [Retour du 19 novembre, nouvelle diapo demandée par Marc : un schéma pour chacune des quatre résolutions, et l'avertissement que la résolution spatiale ne se confond avec la résolution terrain qu'en première approximation.] Après le classement de la diapo 2.1, la correction en images : chaque résolution en deux réglages, grossier puis fin. Schéma fait pour le cours (outils/schemas.py) ; la signature de végétation n'est qu'une allure. [Retour du 3 décembre : des unités sur chaque schéma : échelle de 50 m sous les deux grilles (scène de 150 m : pixels de 30 m puis de 10 m), axe en jours sous la temporelle, axes fléchés λ et R (réflectance, expliquée à l'oral) pour la spectrale, valeurs en compte numérique (CN) pour la radiométrique.] Texte de l'avertissement écrit par Claude, à valider par Marc.
 Expérience : schéma
 Demande :
 :::
