@@ -950,3 +950,8 @@ Deux fichiers de référence, `plan.md` et `index.qmd`, et un écart entre les d
 - Valider la forme, puis déplacer le gabarit de `bac-a-sable/` vers un vrai premier cours dans `cours/`.
 - Décider si la sortie PowerPoint vaut d'être maintenue.
 - Publication pour les étudiants (GitHub Pages) : non testée.
+
+## 2026-12-03 (soir, 2e passe) — diapos 9 et 11
+- Diapo 9 : une seule échelle (10 m) sur un gros pixel, maison agrandie ; cran du 30 retiré sous la flèche ; commentaire radiométrique sur 3 lignes.
+- Diapo 11 : schémas refaits (bruit rouge ; orbite courbe avec barrette de 4 photosites ; cube de données avec coin découpé, station à parabole, flux ; légende « Px × emprise × bande × passage = Gbit/s »).
+- Restent : envoi vers la feuille Google avec message d'erreur visible, accès rapide du rapporteur, autres diapos à revoir.

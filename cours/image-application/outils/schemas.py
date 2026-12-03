@@ -143,7 +143,7 @@ def resolutions():
 
     # 1. spatiale : la même scène, échantillonnée en gros puis en petits pixels
     def scene(u, v):
-        if 0.55 < u < 0.8 and 0.2 < v < 0.45:
+        if 0.5 < u < 0.86 and 0.1 < v < 0.46:
             return (190, 70, 60)            # un toit
         if abs(u - v * 0.6 - 0.15) < 0.07:
             return (150, 150, 155)          # une route
@@ -166,13 +166,12 @@ def resolutions():
         return "".join(out)
     m.append(echantillon(18, 70, 110, 5))
     m.append(echantillon(142, 70, 110, 15))
-    # la scène fait 150 m de côté : gros pixels de 30 m, petits pixels de 10 m ; échelle de 50 m sous chaque schéma
-    for xs in (18, 142):
-        e = 110 * 50 / 150
-        m.append(f'<path d="M{xs} 214 v6 h{e:.1f} v-6" fill="none" stroke="{ENCRE}" stroke-width="1.5"/>')
-        m.append(f'<text x="{xs + e / 2:.1f}" y="234" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">50 m</text>')
+    # une seule échelle, sur l'axe d'un gros pixel : un gros pixel = 10 m (la scène fait donc 50 m, les petits pixels 3,3 m)
+    e = 110 / 5
+    m.append(f'<path d="M18 188 v6 h{e:.1f} v-6" fill="none" stroke="{ENCRE}" stroke-width="1.5"/>')
+    m.append(f'<text x="{18 + e / 2:.1f}" y="209" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">10 m</text>')
     for xx, lib in [(73, "gros pixels"), (197, "petits pixels")]:
-        m.append(f'<text x="{xx}" y="200" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
+        m.append(f'<text x="{xx}" y="232" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
     m.append(f'<text x="135" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le plus petit détail visible</text>')
     m.append(f'<text x="135" y="274" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">au sol</text>')
 
@@ -189,7 +188,8 @@ def resolutions():
     m.append(f'<polygon points="{x0 + 254},{ya} {x0 + 245},{ya - 4} {x0 + 245},{ya + 4}" fill="{ENCRE}"/>')
     for d in range(0, 31, 5):
         xx = x0 + 20 + d * 230 / 30
-        m.append(f'<line x1="{xx:.1f}" y1="{ya}" x2="{xx:.1f}" y2="{ya + 6}" stroke="{ENCRE}" stroke-width="1.5"/>')
+        if d < 30:      # le dernier cran serait sous la pointe de la flèche
+            m.append(f'<line x1="{xx:.1f}" y1="{ya}" x2="{xx:.1f}" y2="{ya + 6}" stroke="{ENCRE}" stroke-width="1.5"/>')
         m.append(f'<text x="{xx:.1f}" y="{ya + 22}" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">{d}</text>')
     m.append(f'<text x="{x0 + 135}" y="{ya + 44}" text-anchor="middle" {TEXTE} font-size="13" fill="{ENCRE}">jours</text>')
     m.append(f'<text x="{x0 + 135}" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">le temps entre deux images</text>')
@@ -238,8 +238,8 @@ def resolutions():
         m.append(f'<text x="{x0 + 20}" y="{y + 49}" text-anchor="start" {TEXTE} font-size="12" fill="{ENCRE}">CN 0</text>')
         m.append(f'<text x="{x0 + 250}" y="{y + 49}" text-anchor="end" {TEXTE} font-size="12" fill="{ENCRE}">CN {n - 1}</text>')
         m.append(f'<text x="{x0 + 135}" y="{y + 67}" text-anchor="middle" {TEXTE} font-size="14" fill="{ENCRE}">{lib}</text>')
-    m.append(f'<text x="{x0 + 135}" y="255" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">la finesse des nuances d\'intensité,</text>')
-    m.append(f'<text x="{x0 + 135}" y="274" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">enregistrée en compte numérique (CN)</text>')
+    for k, t in enumerate(["la finesse des nuances", "d\'intensité, enregistrée en", "compte numérique (CN)"]):
+        m.append(f'<text x="{x0 + 135}" y="{246 + k * 19}" text-anchor="middle" {TEXTE} font-size="14" fill="{GRIS}">{t}</text>')
     m.append("</svg>")
     (SORTIE / "resolutions.svg").write_text("".join(m), encoding="utf-8")
 
@@ -281,8 +281,12 @@ def limites():
         m.append(f'<rect x="{px}" y="{70}" width="{cote}" height="{cote}" fill="none" stroke="{BLEU}" stroke-width="2"/>')
         for _ in range(n):
             m.append(f'<circle cx="{px + random.uniform(4, cote - 4):.1f}" cy="{70 + random.uniform(4, cote - 4):.1f}" r="2.4" fill="{ORANGE}"/>')
+        for _ in range(4 if cote > 50 else 3):      # le bruit : à peu près autant dans un grand pixel que dans un petit
+            m.append(f'<circle cx="{px + random.uniform(4, cote - 4):.1f}" cy="{70 + random.uniform(4, cote - 4):.1f}" r="2.4" fill="#D6322F"/>')
     m.append(f'<text x="{x0 + 145}" y="168" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">grand pixel</text>')
     m.append(f'<text x="{x0 + 242}" y="122" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">petit pixel</text>')
+    m.append(f'<circle cx="{x0 + 92}" cy="258" r="3.5" fill="{ORANGE}"/><text x="{x0 + 100}" y="262" {TEXTE} font-size="12" fill="{GRIS}">lumière reçue</text>')
+    m.append(f'<circle cx="{x0 + 205}" cy="258" r="3.5" fill="#D6322F"/><text x="{x0 + 213}" y="262" {TEXTE} font-size="12" fill="{GRIS}">bruit</text>')
     # l'image : lisse à gauche, bruitée à droite
     for (gx, bruit) in [(x0 + 70, 0), (x0 + 200, 70)]:
         for i in range(8):
@@ -291,28 +295,69 @@ def limites():
                 v = max(0, min(255, int(v)))
                 m.append(f'<rect x="{gx + i * 11}" y="{185 + j * 11}" width="11" height="11" fill="#{v:02X}{v:02X}{v:02X}"/>')
 
-    # 2. l'orbite : voir fin, c'est voir proche, donc voir étroit
+    # 2. l'orbite : voir fin, c'est voir proche, donc voir étroit ; la Terre est courbe, une barrette de 4 photosites
     x0 = cadre(1, "L'orbite", "voir fin, c'est voir proche, donc étroit", "l'image est étroite, la revisite rare")
-    m.append(f'<path d="M{x0 + 20} 250 Q{x0 + larg / 2} 215 {x0 + larg - 20} 250" fill="#DDE8D3" stroke="{GRIS}" stroke-width="1.5"/>')
-    for (sx, sy, demi, coul, lib) in [(x0 + 110, 150, 22, PRUNE, "basse : fin, étroit"), (x0 + 245, 70, 80, BLEU, "haute : grossier, large")]:
-        m.append(f'<polygon points="{sx},{sy} {sx - demi},{232} {sx + demi},{232}" fill="{coul}" opacity="0.18"/>')
+    R, C = 450, (180, 670.6)
+
+    def sol(x):
+        return C[1] - math.sqrt(R ** 2 - (x - C[0]) ** 2)
+
+    def tir(sx, sy, th):          # où le rayon issu du satellite, d'angle th, touche la Terre
+        d = (math.sin(th), math.cos(th)); w = (sx - C[0], sy - C[1])
+        wd = w[0] * d[0] + w[1] * d[1]
+        t = -wd - math.sqrt(wd ** 2 - (w[0] ** 2 + w[1] ** 2 - R ** 2))
+        return (sx + t * d[0], sy + t * d[1])
+
+    m.append(f'<path d="M20 {sol(20):.1f} A{R} {R} 0 0 1 340 {sol(340):.1f} Z" fill="#DDE8D3" stroke="{GRIS}" stroke-width="1.5"/>')
+    for (sx, sy, demi, coul, lib) in [(110, 150, 16, PRUNE, "basse : fin, étroit"), (235, 70, 30, BLEU, "haute : grossier, large")]:
+        th = [math.radians(demi) * (i / 2 - 1) for i in range(5)]
+        P = [tir(sx, sy + 8, t) for t in th]
+        m.append(f'<path d="M{sx} {sy + 8} L{P[0][0]:.1f} {P[0][1]:.1f} A{R} {R} 0 0 1 {P[4][0]:.1f} {P[4][1]:.1f} Z" fill="{coul}" opacity="0.15"/>')
+        for q in P:
+            m.append(f'<line x1="{sx}" y1="{sy + 8}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="{coul}" stroke-width="1" opacity="0.45"/>')
+        for i in range(4):      # les 4 cellules au sol : celles des bords sont plus grandes
+            m.append(f'<path d="M{P[i][0]:.1f} {P[i][1]:.1f} A{R} {R} 0 0 1 {P[i + 1][0]:.1f} {P[i + 1][1]:.1f}" fill="none" stroke="{coul}" stroke-width="5" opacity="{1 if i % 2 == 0 else 0.5}"/>')
+        for q in P:
+            nx, ny = (q[0] - C[0]) / R, (q[1] - C[1]) / R
+            m.append(f'<line x1="{q[0]:.1f}" y1="{q[1]:.1f}" x2="{q[0] - 9 * nx:.1f}" y2="{q[1] - 9 * ny:.1f}" stroke="{coul}" stroke-width="1.5"/>')
         m.append(f'<rect x="{sx - 11}" y="{sy - 9}" width="22" height="14" rx="2" fill="{coul}"/>')
         m.append(f'<rect x="{sx - 27}" y="{sy - 5}" width="13" height="6" fill="{coul}" opacity="0.6"/><rect x="{sx + 14}" y="{sy - 5}" width="13" height="6" fill="{coul}" opacity="0.6"/>')
-        m.append(f'<line x1="{sx - demi}" y1="236" x2="{sx + demi}" y2="236" stroke="{coul}" stroke-width="4"/>')
+        for i in range(4):      # la barrette : 4 petits photosites sous le satellite
+            m.append(f'<rect x="{sx - 10 + i * 5.5:.1f}" y="{sy + 5}" width="4" height="4" fill="#FFFFFF" stroke="{coul}" stroke-width="1"/>')
         m.append(f'<text x="{min(sx, x0 + larg - 80)}" y="{sy - 18}" text-anchor="middle" {TEXTE} font-size="13" fill="{coul}">{lib}</text>')
-    m.append(f'<text x="{x0 + larg / 2}" y="268" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">la fauchée : la largeur de l\'image au sol</text>')
+        if coul == PRUNE:
+            m.append(f'<text x="{sx - 30}" y="{sy + 14}" text-anchor="end" {TEXTE} font-size="11" fill="{coul}">4 photosites</text>')
+    m.append(f'<text x="{x0 + larg / 2}" y="274" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">la fauchée : la largeur de l\'image au sol</text>')
 
-    # 3. les données : pixels × bandes × passages, par un tuyau étroit
-    x0 = cadre(2, "Les données", "pixels × bandes × passages", "trop pour le lien vers le sol")
-    cx, cy = x0 + 95, 95
+    # 3. les données : Px × emprise × bande × passage, descendus vers la station
+    x0 = cadre(2, "Les données", "Px × emprise × bande × passage", "= Gbit/s : trop pour le lien vers le sol")
+    cx, cy, S, off = 24, 150, 70, 8
     for b in range(6):
-        d = b * 9
-        m.append(f'<rect x="{cx + d}" y="{cy - d}" width="90" height="90" fill="{["#9AB6E8", "#7E8FCF", "#C9A3D6", "#E3A86E", "#D9705B", "#8FBF9F"][b]}" stroke="#FFFFFF" stroke-width="1.5"/>')
-    m.append(f'<text x="{cx + 70}" y="{cy + 112}" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">une bande par couche</text>')
-    # le tuyau vers la station
-    m.append(f'<path d="M{cx + 160} {cy + 20} C{cx + 200} {cy + 40}, {cx + 200} {cy + 90}, {cx + 215} {cy + 115}" fill="none" stroke="{ORANGE}" stroke-width="5" stroke-dasharray="9 6"/>')
-    m.append(f'<path d="M{cx + 200} {cy + 150} l15 -30 l15 30 z" fill="{BLEU}"/><line x1="{cx + 215}" y1="{cy + 150}" x2="{cx + 215}" y2="{cy + 162}" stroke="{BLEU}" stroke-width="3"/>')
-    m.append(f'<text x="{cx + 205}" y="{cy + 180}" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">station au sol</text>')
+        m.append(f'<rect x="{cx + b * off}" y="{cy - b * off}" width="{S}" height="{S}" fill="{["#9AB6E8", "#7E8FCF", "#C9A3D6", "#E3A86E", "#D9705B", "#8FBF9F"][b]}" stroke="#FFFFFF" stroke-width="1.5"/>')
+    m.append(f'<text x="{cx + 55}" y="240" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">une bande par couche</text>')
+    # un coin de la bande verte, découpé : ses pixels
+    gx, gy = cx + 5 * off + S, cy - 5 * off       # coin haut droit de la couche verte
+    m.append(f'<rect x="{gx - 22}" y="{gy}" width="22" height="22" fill="none" stroke="{ENCRE}" stroke-width="1.5" stroke-dasharray="3 2"/>')
+    zx, zy, c = gx + 14, gy - 50, 11
+    m.append(f'<line x1="{gx - 22}" y1="{gy}" x2="{zx}" y2="{zy + 4 * c}" stroke="{ENCRE}" stroke-width="1" opacity="0.5"/><line x1="{gx}" y1="{gy}" x2="{zx + 4 * c}" y2="{zy + 4 * c}" stroke="{ENCRE}" stroke-width="1" opacity="0.5"/>')
+    for i in range(4):
+        for j in range(4):
+            v = 150 + ((i * 5 + j * 3) % 7) * 12
+            m.append(f'<rect x="{zx + i * c}" y="{zy + j * c}" width="{c}" height="{c}" fill="#{90:02X}{min(v, 255):02X}{110 + (i + j) * 6:02X}" stroke="#FFFFFF" stroke-width="1"/>')
+    m.append(f'<text x="{zx + 2 * c}" y="{zy - 6}" text-anchor="middle" {TEXTE} font-size="12" fill="{GRIS}">des pixels</text>')
+    # le satellite, et le flux de données qui descend vers la station
+    sx, sy = 270, 100
+    m.append(f'<rect x="{sx - 11}" y="{sy - 7}" width="22" height="14" rx="2" fill="{BLEU}"/><rect x="{sx - 27}" y="{sy - 3}" width="13" height="6" fill="{BLEU}" opacity="0.6"/><rect x="{sx + 14}" y="{sy - 3}" width="13" height="6" fill="{BLEU}" opacity="0.6"/>')
+    for k, yy in enumerate([118, 130, 141, 150, 157, 163]):
+        t = 8 - k
+        m.append(f'<rect x="{sx - t / 2}" y="{yy}" width="{t}" height="{t}" fill="{ORANGE}"/>')
+    m.append(f'<path d="M{sx - 7} 172 l7 11 l7 -11 z" fill="{ORANGE}"/>')
+    m.append(f'<text x="{sx + 14}" y="150" {TEXTE} font-size="12" fill="{GRIS}">données</text>')
+    # la station au sol : une parabole
+    m.append(f'<g transform="translate({sx} 230)"><polygon points="-14,28 14,28 6,8 -6,8" fill="{BLEU}"/>'
+             f'<path d="M-26 -4 Q0 30 26 -4 Z" fill="{BLEU}"/><line x1="0" y1="10" x2="0" y2="-18" stroke="{BLEU}" stroke-width="2"/><circle cx="0" cy="-19" r="3" fill="{BLEU}"/></g>')
+    m.append(f'<line x1="{sx - 40}" y1="258" x2="{sx + 40}" y2="258" stroke="{GRIS}" stroke-width="1.5"/>')
+    m.append(f'<text x="{sx}" y="273" text-anchor="middle" {TEXTE} font-size="13" fill="{GRIS}">station au sol</text>')
     m.append('</g>')
     m.append("</svg>")
     (SORTIE / "limites.svg").write_text("".join(m), encoding="utf-8")

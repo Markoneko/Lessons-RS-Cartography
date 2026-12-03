@@ -188,7 +188,7 @@ Rangez chaque énoncé sous la résolution qu'il décrit.
 ## Les quatre résolutions, en images {.socle}
 
 ::: {.fiche n="2.2" etat="a-revoir"}
-Intention : [Retour du 19 novembre, nouvelle diapo demandée par Marc : un schéma pour chacune des quatre résolutions, et l'avertissement que la résolution spatiale ne se confond avec la résolution terrain qu'en première approximation.] Après le classement de la diapo 2.1, la correction en images : chaque résolution en deux réglages, grossier puis fin. Schéma fait pour le cours (outils/schemas.py) ; la signature de végétation n'est qu'une allure. [Retour du 3 décembre : des unités sur chaque schéma : échelle de 50 m sous les deux grilles (scène de 150 m : pixels de 30 m puis de 10 m), axe en jours sous la temporelle, axes fléchés λ et R (réflectance, expliquée à l'oral) pour la spectrale, valeurs en compte numérique (CN) pour la radiométrique.] Texte de l'avertissement écrit par Claude, à valider par Marc.
+Intention : [Retour du 19 novembre, nouvelle diapo demandée par Marc : un schéma pour chacune des quatre résolutions, et l'avertissement que la résolution spatiale ne se confond avec la résolution terrain qu'en première approximation.] Après le classement de la diapo 2.1, la correction en images : chaque résolution en deux réglages, grossier puis fin. Schéma fait pour le cours (outils/schemas.py) ; la signature de végétation n'est qu'une allure. [Retour du 3 décembre : des unités sur chaque schéma : une seule échelle, « 10 m », sur un gros pixel (scène de 50 m, petits pixels d'environ 3 m ; maison agrandie), axe en jours sous la temporelle, axes fléchés λ et R (réflectance, expliquée à l'oral) pour la spectrale, valeurs en compte numérique (CN) pour la radiométrique, commentaire sur trois lignes ; cran du 30 supprimé sous la flèche.] Texte de l'avertissement écrit par Claude, à valider par Marc.
 Expérience : schéma
 Demande :
 :::
@@ -225,7 +225,7 @@ Demande :
 ## Pourquoi on ne peut pas tout avoir {.socle}
 
 ::: {.fiche n="2.4" etat="a-revoir"}
-Intention : Les trois raisons physiques derrière les compromis : la lumière reçue par pixel et par bande, la géométrie de l'orbite (fauchée et revisite), le volume de données à descendre au sol. Puis la parade : combiner les capteurs. [Retour du 19 novembre : un schéma animé montre les trois mécanismes et leur effet sur l'image (bruit, fauchée, volume de données) ; les trois se succèdent dans le même cadre, 4 secondes chacun ; dans le PDF, ils sont côte à côte, en petit.]
+Intention : Les trois raisons physiques derrière les compromis : la lumière reçue par pixel et par bande, la géométrie de l'orbite (fauchée et revisite), le volume de données à descendre au sol. Puis la parade : combiner les capteurs. [Retour du 19 novembre : un schéma animé montre les trois mécanismes et leur effet sur l'image (bruit, fauchée, volume de données) ; les trois se succèdent dans le même cadre, 4 secondes chacun ; dans le PDF, ils sont côte à côte, en petit.] [Retour du 3 décembre : schémas refaits. Lumière : points rouges de bruit, autant de chaque côté. Orbite : emprise qui suit la courbure de la Terre, barrette de 4 photosites sous le satellite, cellules au sol plus grandes sur les bords. Données : coin de la bande verte découpé sur ses pixels, station à parabole, flux descendant ; légende « Px × emprise × bande × passage = Gbit/s ».]
 Expérience : schéma animé ; question, puis réponse
 Demande :
 :::
