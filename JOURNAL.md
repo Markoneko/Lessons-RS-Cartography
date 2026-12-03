@@ -962,3 +962,8 @@ Deux fichiers de référence, `plan.md` et `index.qmd`, et un écart entre les d
 - Atelier : 50 min d'enquête, 10 min de rapport (durées lues dans saumos.json, textes de la brique et de Rose alignés) ; durée totale annoncée ~95 min (à valider).
 - Nouveau texte du préfet (début septembre) ; « en court » → « en cours » corrigé.
 - Bouton « ✎ Rapport » dans l'en-tête de chaque enquête et labo : ouvre le rapport sans arrêter le chrono (orbitographe + aide des autres ; rapporteur sans attendre). Le chrono du rapport ne coupe rien et ne clignote plus à 0.
+
+## 2026-12-03 (soir, 4e passe)
+- Diapo 14 : « Plus on descend dans la liste, plus la chaîne de traitement s'allonge… ».
+- Diapo 4.2 devient « Les dépêches » : seconde dépêche du 12 septembre sous celle du 23 juillet ; le préfet parle de début septembre.
+- À trancher avec Marc (cohérence des dates et du scénario) : voir le message de la séance.
