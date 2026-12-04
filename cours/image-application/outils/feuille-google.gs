@@ -39,6 +39,13 @@ function onglet(nom, colonnes) {
   return f;
 }
 
+// Test : ouvrir l'adresse /exec dans un navigateur. Doit afficher « Feuille prête : <nom> ».
+function doGet() {
+  var c = SpreadsheetApp.getActiveSpreadsheet();
+  return ContentService.createTextOutput(c ? "Feuille prête : " + c.getName()
+    : "ERREUR : ce script n'est pas lié à une feuille. L'ouvrir depuis la feuille (Extensions → Apps Script).");
+}
+
 function doPost(e) {
   var p = {};
   try { p = JSON.parse(e.postData.contents); } catch (err) { p = { brut: e.postData ? e.postData.contents : "" }; }
