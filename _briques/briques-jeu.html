@@ -1157,8 +1157,23 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
   function envoyer(url, p, etat) {
-    fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(p) })
-      .then(function () { etat.textContent = "Envoyé, merci."; }).catch(function () { etat.textContent = "L'envoi a échoué : téléchargez votre réponse."; });
+    var corps = JSON.stringify(p), nom = (p.type || "saumos-reponse") + "-groupe-" + (S().groupe || "x") + ".json";
+    function dit(t, ok) { etat.textContent = t; etat.style.color = ok ? "" : "#B3261E"; etat.style.fontWeight = ok ? "" : "700"; }
+    function echec(raison) {
+      dit("L'envoi a échoué (" + raison + "). Votre réponse vient d'être téléchargée : donnez-la à l'enseignant.", false);
+      telecharger(p, nom);
+    }
+    dit("Envoi en cours…", true);
+    // d'abord en lisant la réponse de la feuille : « ok » prouve que la ligne est écrite
+    fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: corps })
+      .then(function (r) { if (!r.ok) throw new Error("code " + r.status); return r.text(); })
+      .then(function (t) { if (t.trim() === "ok") dit("Envoyé, merci : c'est bien arrivé dans la feuille.", true); else echec("réponse inattendue de la feuille"); })
+      .catch(function () {
+        // le navigateur refuse de lire la réponse : on renvoie sans lecture, sans pouvoir le confirmer
+        fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: corps })
+          .then(function () { dit("Envoyé, mais sans accusé de réception. Au moindre doute, cliquez sur « Télécharger » et donnez le fichier.", true); })
+          .catch(function () { echec("pas de connexion à la feuille"); });
+      });
   }
 
   // Votre avis sur le jeu (débrief) : une réponse libre, que l'enseignant garde ----------------------
