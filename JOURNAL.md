@@ -972,3 +972,8 @@ Deux fichiers de référence, `plan.md` et `index.qmd`, et un écart entre les d
 ## 2026-12-04 — envoi vers la feuille Google
 - Script redéployé depuis la feuille (nouvelle adresse /exec, mise dans le cours) ; `doGet` de test ajouté (affiche « Feuille prête : … »).
 - `envoyer()` : lit la réponse de la feuille (« ok » = ligne écrite) ; si le navigateur l'interdit, renvoie sans lecture et le dit (« sans accusé de réception ») ; en cas d'échec, message rouge et fichier téléchargé automatiquement. Chemin d'échec testé ; l'envoi réel reste à tester par Marc (le bac à sable n'atteint pas Google).
+
+## 2026-12-04 (après-midi) — feuille OK, outil de surface, relance de Rose
+- Feuille Google : l'envoi fonctionne (les lignes arrivent dans les onglets « Saumos — rapports » et « Saumos — avis », en bas de la feuille).
+- Labo Copernicus, tracé de la surface : le clic tombait à côté de la souris parce que l'image est contenue dans son cadre (bandes sombres, `object-fit: contain`, bordure de 3 px) alors que la position était calculée sur tout le cadre. Le calcul part maintenant de la zone réellement occupée par l'image ; un clic hors de l'image est ignoré. Vérifié à plusieurs tailles d'écran (écart d'environ 1 px).
+- Relance de Rose : quand les étudiants ont tout exploré (aucun expert n'a plus rien de neuf) et ont relu au moins 2 échanges, Rose prend la parole d'elle-même : montrer le labo aux autres, puis remplir le rapport. Une seule fois par joueur. Texte et seuil dans `saumos.json` (clé `relance`).

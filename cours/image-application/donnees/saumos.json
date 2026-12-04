@@ -6,6 +6,10 @@
   "avatar": "prefet",
   "commande": "Bonjour, j'ai besoin de vous pour préciser certains éléments sur l'enquête en cours sur ce feu, nous sommes début septembre et il me manque encore des éléments. Rose m'a assuré que vous pouviez m'aider en me donnant la date et l'heure précises du départ du feu, ainsi que la surface brûlée, connue précisément. Je compte sur vous."
  },
+ "relance": {
+  "relectures": 2,
+  "texte": "Je crois que vous avez fait le tour des experts. Il serait sans doute temps de montrer votre labo aux autres participants de votre équipe, puis de remplir le rapport : le bouton « ✎ Rapport », en haut, vous attend."
+ },
  "experts": [
   {
    "id": "elikia",

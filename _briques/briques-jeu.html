@@ -686,7 +686,22 @@
         });
       });
     }
+    // quand tout est exploré et que l'on relit des échanges, Rose propose de montrer le labo, puis de remplir le rapport
+    function relanceDue() {
+      var R = D.relance, s = S();
+      if (!R || s.relance || (s.relus || 0) < (R.relectures || 2)) return false;
+      return Object.keys(E.accueils).every(function (x) { return accueilFait(x); }) && D.experts.every(function (x) { return !aDire(x.id); });
+    }
+    function relancer() {
+      S().relance = true; changer();
+      actif = "rose"; dessinerPortraits();
+      var X = EXP.rose;
+      plaque.textContent = X.prenom + " · " + X.specialite; plaque.style.visibility = "visible"; plaque.style.background = X.couleur;
+      choix.innerHTML = "";
+      dire(D.relance.texte, null, function () { lister("rose"); });
+    }
     function lister(x) {
+      if (relanceDue()) return relancer();
       dessinerPortraits();
       var liste = E.noeuds.filter(function (n) { return n.expert === x && dispo(n); });
       var nouveaux = liste.filter(function (n) { return !vu(n.id) && n.type !== "aparte"; });
@@ -705,6 +720,7 @@
       choix.innerHTML = "";
       direJoueur(n.q);
       if (relire) {
+        S().relus = (S().relus || 0) + 1; sauver();
         dire(S().succes[n.id] || n.r, n.image, function () { lister(n.expert); });
         return;
       }
@@ -911,7 +927,18 @@
         if (ref && compo !== "dnbr") el("p", "jdr-note-labo", out, ty("Ordre de grandeur attendu : environ " + ref[0].toLocaleString("fr-FR") + " ha. " + ref[1]));
       } else el("span", "jdr-note-labo", out, mesurer ? "Clic : un sommet. Double-clic : fermer." : "Appuyez sur « Tracer », puis cliquez autour de la zone brûlée.");
     }
-    function point(e) { var r = cv.getBoundingClientRect(), G = geo(); poly.push([(e.clientX - r.left) / r.width * G.w, (e.clientY - r.top) / r.height * G.h]); aire = null; dessiner(); }
+    function point(e) {
+      // l'image est contenue (object-fit) dans le cadre, qui a une bordure et peut être mis à l'échelle par la diapo :
+      // on repart de la zone réellement occupée par l'image
+      var r = cv.getBoundingClientRect(), G = geo();
+      var k = r.width / (cv.offsetWidth || r.width);
+      var cw = cv.clientWidth * k, ch = cv.clientHeight * k;
+      var u = Math.min(cw / G.w, ch / G.h);
+      var ox = cv.clientLeft * k + (cw - G.w * u) / 2, oy = cv.clientTop * k + (ch - G.h * u) / 2;
+      var x = (e.clientX - r.left - ox) / u, y = (e.clientY - r.top - oy) / u;
+      if (x < 0 || y < 0 || x > G.w || y > G.h) return;
+      poly.push([x, y]); aire = null; dessiner();
+    }
     cv.addEventListener("click", function (e) { if (!mesurer || e.detail > 1) return; point(e); });
     cv.addEventListener("dblclick", function () {
       if (!mesurer || poly.length < 3) return;
